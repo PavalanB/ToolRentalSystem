@@ -1,45 +1,57 @@
 package com.example.toolrentalsystem.auth;
 
-import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
+
 import androidx.appcompat.app.AppCompatActivity;
+
 import com.example.toolrentalsystem.R;
+import com.example.toolrentalsystem.database.DatabaseHelper;
 
 public class RegisterActivity extends AppCompatActivity {
-
-    private EditText editTextUsername, editTextPassword, editTextConfirmPassword;
-    private Button buttonRegister;
-    private TextView textViewLogin;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_register);
 
-        editTextUsername = findViewById(R.id.editTextUsername);
-        editTextPassword = findViewById(R.id.editTextPassword);
-        editTextConfirmPassword = findViewById(R.id.editTextConfirmPassword);
-        buttonRegister = findViewById(R.id.buttonRegister);
-        textViewLogin = findViewById(R.id.textViewLogin);
+        EditText email = findViewById(R.id.regEmail);
+        EditText password = findViewById(R.id.regPassword);
+        Button registerBtn = findViewById(R.id.registerBtn);
+        TextView goBack = findViewById(R.id.goBack);
 
-        buttonRegister.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                // For now, just show a toast message
-                Toast.makeText(RegisterActivity.this, "Registration Successful", Toast.LENGTH_SHORT).show();
+        DatabaseHelper db = new DatabaseHelper(this);
+
+        registerBtn.setOnClickListener(v -> {
+
+            if(email.getText().toString().isEmpty() ||
+                    password.getText().toString().isEmpty()) {
+
+                Toast.makeText(this,
+                        "Fill all fields",
+                        Toast.LENGTH_SHORT).show();
+            }
+            else {
+                boolean inserted = db.insertUser(
+                        email.getText().toString(),
+                        password.getText().toString());
+
+                if(inserted) {
+                    Toast.makeText(this,
+                            "Registered Successfully",
+                            Toast.LENGTH_SHORT).show();
+                    finish();
+                } else {
+                    Toast.makeText(this,
+                            "User already exists",
+                            Toast.LENGTH_SHORT).show();
+                }
             }
         });
 
-        textViewLogin.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                startActivity(new Intent(RegisterActivity.this, LoginActivity.class));
-            }
-        });
+        goBack.setOnClickListener(v -> finish());
     }
 }

@@ -15,20 +15,20 @@
         android:theme="@style/Theme.ToolRentalSystem">
 
         <activity
-            android:name=".auth.LoginActivity"
+            android:name=".MainActivity"
             android:exported="true">
-
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-
         </activity>
 
 
         <!-- Other Activities -->
+        <activity android:name=".auth.LoginActivity"/>
         <activity android:name=".auth.RegisterActivity"/>
         <activity android:name=".dashboard.DashboardActivity"/>
+        <activity android:name=".dashboard.AdminDashboardActivity"/>
         <activity android:name=".equipment.AddEquipmentActivity"/>
         <activity android:name=".equipment.EquipmentListActivity"/>
         <activity android:name=".transaction.TransactionActivity"/>
