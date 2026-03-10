@@ -15,7 +15,7 @@
         android:theme="@style/Theme.ToolRentalSystem">
 
         <activity
-            android:name=".MainActivity"
+            android:name=".auth.SplashActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -23,8 +23,7 @@
             </intent-filter>
         </activity>
 
-
-        <!-- Other Activities -->
+        <activity android:name=".MainActivity" />
         <activity android:name=".auth.LoginActivity"/>
         <activity android:name=".auth.RegisterActivity"/>
         <activity android:name=".dashboard.DashboardActivity"/>
